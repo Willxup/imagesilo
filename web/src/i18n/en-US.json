@@ -103,7 +103,6 @@
     "leaveCancel": "Stay here",
     "eyebrow": "YOUR IMAGE SPACE",
     "title": "Upload images",
-    "description": "Keep a new image, then share it in a moment.",
     "chooseFiles": "Choose image files",
     "dropOrPaste": "Drop your images here",
     "dropHelp": "Drag files in or paste an image from your clipboard.",
@@ -137,7 +136,6 @@
     "eyebrow": "YOUR IMAGE SPACE",
     "detailEyebrow": "IMAGE DETAIL",
     "title": "Image library",
-    "description": "Keep every image close, easy to find and ready to share.",
     "empty": "No images match the current filters.",
     "failed": "Unable to load images.",
     "viewMode": "View mode",
@@ -244,7 +242,6 @@
   },
   "migrations": {
     "title": "Migration management",
-    "description": "Browse every valid image in the migration tree as a flat library and keep using its original public path.",
     "badge": "Migration",
     "empty": "No migration images match the current filters.",
     "failed": "Unable to load migration images.",
@@ -274,7 +271,6 @@
   "aliases": {
     "eyebrow": "OLD PATHS, NEW HOME",
     "title": "Historical path aliases",
-    "description": "Upload an image and bind its old URL. Old paths return image bytes directly without redirects.",
     "create": "Create alias",
     "resolve": "Resolve path",
     "path": "Historical path",
@@ -296,7 +292,6 @@
   "apiTokens": {
     "eyebrow": "ACCESS & PERMISSIONS",
     "title": "API tokens",
-    "description": "Create scoped Bearer tokens. Plaintext is shown once and never stored by ImageSilo.",
     "name": "Token name",
     "scopes": "Scopes",
     "expiresAt": "Expiration (optional)",
@@ -333,12 +328,10 @@
   "settings": {
     "eyebrow": "YOUR PREFERENCES",
     "title": "Settings",
-    "description": "Manage the administrator profile, visibility defaults, image processing, and password.",
     "profile": "Administrator profile",
     "profileHelp": "The display name appears in the account menu; the email is used to sign in.",
     "saveProfile": "Save profile",
     "overview": "System overview",
-    "overviewHelp": "Shows current image, storage, memory, index, and maintenance state without collecting traffic trends.",
     "overviewFailed": "Unable to load the system overview.",
     "inspectNow": "Inspect now",
     "rebuildIndexes": "Rebuild indexes",
@@ -436,7 +429,6 @@
   },
   "system": {
     "eyebrow": "SPACE HEALTH",
-    "title": "System status",
-    "description": "Review lightweight resource, persistent data, in-memory index, and recent maintenance state."
+    "title": "System status"
   }
 }

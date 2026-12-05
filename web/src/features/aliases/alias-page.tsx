@@ -97,7 +97,6 @@ export function AliasPage() {
     <section>
       <p className="page-kicker">{t('aliases.eyebrow')}</p>
       <h1 className="page-title">{t('aliases.title')}</h1>
-      <p className="page-description">{t('aliases.description')}</p>
       <div className="support-columns mt-8">
         <form ref={createFormRef} onSubmit={createAlias}>
           <ComponentCard className="section-panel h-full" title={t('aliases.create')}>

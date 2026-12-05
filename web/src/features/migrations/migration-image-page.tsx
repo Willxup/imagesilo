@@ -147,7 +147,6 @@ export function MigrationImagePage() {
         <div>
           <p className="page-kicker">{t('migrations.eyebrow')}</p>
           <h1 className="page-title">{t('migrations.title')}</h1>
-          <p className="page-description">{t('migrations.description')}</p>
         </div>
         <div className="library-tools">
           <Button

@@ -79,7 +79,6 @@ export function ApiTokenPage() {
     <section>
       <p className="page-kicker">{t('apiTokens.eyebrow')}</p>
       <h1 className="page-title">{t('apiTokens.title')}</h1>
-      <p className="page-description">{t('apiTokens.description')}</p>
 
       <div className="token-layout mt-8">
       <div>
