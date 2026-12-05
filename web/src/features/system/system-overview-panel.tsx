@@ -30,7 +30,7 @@ export function SystemOverviewPanel() {
   return (
     <section className="surface-panel system-overview-panel p-6">
       <div className="system-overview-header">
-        <div><h2 className="text-xl font-semibold">{t('settings.overview')}</h2><p className="mt-2 text-xs leading-[18px] text-muted-foreground">{t('settings.overviewHelp')}</p></div>
+        <div><h2 className="text-xl font-semibold">{t('settings.overview')}</h2></div>
         <div className="flex flex-wrap gap-2">
           <Button className="standard-action-button" variant="outline" type="button" disabled={rebuild.isPending} onClick={() => setRebuildOpen(true)}><Icon name={rebuild.isPending ? 'loader' : 'refresh'} className={rebuild.isPending ? 'animate-spin' : ''} />{rebuild.isPending ? t('common.working') : t('settings.rebuildIndexes')}</Button>
           <Button className="standard-action-button" variant="outline" type="button" disabled={inspection.isPending} onClick={() => inspection.mutate()}><Icon name={inspection.isPending ? 'loader' : 'search'} className={inspection.isPending ? 'animate-spin' : ''} />{inspection.isPending ? t('common.working') : t('settings.inspectNow')}</Button>

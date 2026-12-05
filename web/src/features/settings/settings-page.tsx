@@ -146,7 +146,6 @@ export function SettingsPage() {
     <section>
       <p className="page-kicker">{t('settings.eyebrow')}</p>
       <h1 className="page-title">{t('settings.title')}</h1>
-      <p className="page-description">{t('settings.description')}</p>
       {settingsQuery.isError ? (
         <p className="mt-6 text-danger" role="alert">
           {t('settings.loadFailed')}

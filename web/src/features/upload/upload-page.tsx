@@ -213,7 +213,6 @@ export function UploadPage() {
         <div>
           <p className="page-kicker">{t('upload.eyebrow')}</p>
           <h1 className="page-title">{t('upload.title')}</h1>
-          <p className="page-description">{t('upload.description')}</p>
         </div>
       </div>
       <form onSubmit={(event) => void submit(event)}>

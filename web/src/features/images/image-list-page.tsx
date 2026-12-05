@@ -227,7 +227,6 @@ export function ImageListPage() {
         <div>
           <p className="page-kicker">{t('images.eyebrow')}</p>
           <h1 className="page-title">{t('images.title')}</h1>
-          <p className="page-description">{t('images.description')}</p>
         </div>
         <Button type="button" aria-label={t('images.uploadAction')} onClick={() => navigate('/admin/upload')}><Icon name="plus" /><span className="library-upload-label">{t('images.uploadAction')}</span></Button>
       </div>
