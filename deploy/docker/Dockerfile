@@ -13,9 +13,8 @@ WORKDIR /src/web
 COPY web/package.json web/package-lock.json web/.npmrc ./
 RUN npm ci
 COPY web/ ./
-COPY api/ /src/api/
 COPY assets/ /src/assets/
-RUN npm run generate:api && VITE_APP_VERSION="${VERSION}" npm run build
+RUN VITE_APP_VERSION="${VERSION}" npm run build
 
 FROM ${GO_IMAGE} AS vips-build
 ARG VIPS_VERSION

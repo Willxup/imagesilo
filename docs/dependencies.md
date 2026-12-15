@@ -1,6 +1,6 @@
 # 依赖版本基线
 
-依赖解析基线日期：2026-07-29；Go/Node.js 安全下限与基础镜像策略复核日期：2026-10-22。工具链使用最低版本要求和稳定系列滚动更新，不选 alpha、beta、RC、preview 或 nightly；应用依赖仍通过 `go.mod`、`go.sum` 与 `web/package-lock.json` 管理，不随工具链策略放宽。
+依赖解析基线日期：2026-07-29；Go/Node.js 安全下限与基础镜像策略复核日期：2026-10-22。工具链使用最低版本要求和稳定系列滚动更新，不选 alpha、beta、RC、preview 或 nightly；Go 模块由 `go.mod` 和 `go.sum` 管理，前端构建按 `web/package-lock.json` 安装。
 
 ## 工具链与原生组件
 
@@ -8,7 +8,7 @@
 |---|---:|---|
 | Go | >=1.26.10 | `https://go.dev/dl/` |
 | Node.js | >=24.22.1 | `https://nodejs.org/dist/` |
-| TypeScript | 5.9.3 | `https://registry.npmjs.org/typescript/5.9.3` |
+| TypeScript | `^6.0.3` | `https://www.npmjs.com/package/typescript` |
 | SQLite | 3.53.4 | `https://www.sqlite.org/download.html` |
 | libvips | 8.18.4 | `https://github.com/libvips/libvips/releases/tag/v8.18.4` |
 
@@ -36,11 +36,11 @@ Node.js 最低版本为 24.22.1，对应 [2026 年 10 月安全发布](https://n
 
 直接依赖的版本声明记录在 `web/package.json`；`web/package-lock.json` 是完整、可复现的依赖树。Radix primitive 只在真实组件出现时逐个引入，不预装整套组件。
 
-TypeScript 的 `latest` 标签在解析日为 7.0.2，但 `openapi-typescript` 7.13.0 的 peer dependency 明确为 TypeScript 5.x，`typescript-eslint` 8.65.0 也尚未声明 TypeScript 7 支持。因此锁定可解析依赖树中的最新 TypeScript 5.x（5.9.3），不使用 `--force` 或 `--legacy-peer-deps` 隐藏不兼容。
+前端直接依赖用 `^` 声明兼容范围，使用 `npm ci` 按锁文件安装。修改接口时，同步更新 `api/openapi.yaml` 和 `web/src/lib/api-types.ts` 中前端使用的类型。
 
 React Router 7.18.2 在解析日命中 `GHSA-qwww-vcr4-c8h2`。GitHub 官方公告明确写明“仅使用 unstable RSC APIs 时受影响”，首个修复版本标为 8.3.0；但 npm 在 2026-07-29 尚未发布 8.3.0，最新正式版仍是 7.18.2。ImageSilo 只使用 Vite SPA 的 BrowserRouter，不启用 React Server Components、SSR、Server Action 或框架模式，因此没有该公告中的服务端 Action 执行面。每次发布仍重新检查，一旦官方发布兼容修复版立即升级。
 
-`openapi-typescript` 的构建期传递依赖通过 npm `overrides` 锁定到已修复的 `js-yaml` 4.3.2、`minimatch` 10.2.6 和 `brace-expansion` 5.0.12。它只解析仓库内受信任的 `api/openapi.yaml`，不处理用户输入。
+`overrides` 保留 ESLint 依赖链中的 `minimatch` 和 `brace-expansion` 安全修复。
 
 ## Docker 基础镜像
 
