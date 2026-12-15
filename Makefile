@@ -2,7 +2,7 @@ SHELL := /bin/sh
 GO_PACKAGES := ./cmd/... ./db/... ./internal/... ./tests/...
 VERSION ?= dev
 
-.PHONY: build check clean docker-build format generate generate-check test web-build web-install web-sync
+.PHONY: build check clean docker-build format test web-build web-install web-sync
 
 build: web-sync
 	mkdir -p bin
@@ -28,24 +28,11 @@ format:
 	gofmt -w cmd db internal
 	npm --prefix web exec -- eslint . --fix
 
-generate:
-	npm --prefix web run generate:api
-
-generate-check:
-	@temporary="$$(mktemp)"; \
-	trap 'rm -f "$$temporary"' EXIT; \
-	npm --prefix web exec -- openapi-typescript api/openapi.yaml -o "$$temporary"; \
-	if ! cmp -s web/src/generated/openapi.d.ts "$$temporary"; then \
-		diff -u web/src/generated/openapi.d.ts "$$temporary" || true; \
-		echo 'Generated OpenAPI types are stale; run make generate.' >&2; \
-		exit 1; \
-	fi
-
 test: web-sync
 	go test $(GO_PACKAGES)
 	npm --prefix web run test
 
-web-build: generate-check
+web-build:
 	npm --prefix web run build
 
 web-sync: web-build
@@ -54,4 +41,4 @@ web-sync: web-build
 	cp -R web/dist/. internal/webui/dist/
 
 web-install:
-	npm --prefix web install
+	npm --prefix web ci

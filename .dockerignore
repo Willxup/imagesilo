@@ -2,8 +2,6 @@
 !go.mod
 !go.sum
 !THIRD_PARTY_NOTICES.md
-!api/
-!api/**
 !assets/
 !assets/**
 !cmd/
